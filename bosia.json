@@ -1,0 +1,661 @@
+{
+	"version": 1,
+	"features": {
+		"drizzle": {
+			"installedAt": "2026-06-14T04:09:26.621Z",
+			"options": {
+				"dialect": "sqlite"
+			},
+			"files": [
+				{
+					"target": "src/features/drizzle/index.ts",
+					"strategy": "skip-if-exists"
+				},
+				{
+					"target": "src/features/drizzle/schemas.ts",
+					"strategy": "skip-if-exists"
+				},
+				{
+					"target": "src/features/drizzle/migrations/.gitkeep",
+					"strategy": "skip-if-exists"
+				},
+				{
+					"target": "src/features/drizzle/seeds/runner.ts",
+					"strategy": "skip-if-exists"
+				},
+				{
+					"target": "src/features/drizzle/migrate.ts",
+					"strategy": "skip-if-exists"
+				},
+				{
+					"target": "drizzle.config.ts",
+					"strategy": "skip-if-exists"
+				}
+			],
+			"npmDeps": [
+				"drizzle-orm"
+			],
+			"npmDevDeps": [
+				"drizzle-kit"
+			],
+			"envVars": [
+				"DATABASE_URL"
+			]
+		},
+		"auth": {
+			"installedAt": "2026-06-14T04:09:41.989Z",
+			"options": {
+				"dialect": "sqlite"
+			},
+			"files": [
+				{
+					"target": "src/features/auth/schemas/users.table.ts",
+					"strategy": "write"
+				},
+				{
+					"target": "src/features/auth/schemas/sessions.table.ts",
+					"strategy": "write"
+				},
+				{
+					"target": "src/features/auth/password.ts",
+					"strategy": "write"
+				},
+				{
+					"target": "src/features/auth/tokens.ts",
+					"strategy": "write"
+				},
+				{
+					"target": "src/features/auth/session-resolver.ts",
+					"strategy": "write"
+				},
+				{
+					"target": "src/features/auth/user.repository.ts",
+					"strategy": "write"
+				},
+				{
+					"target": "src/features/auth/session.repository.ts",
+					"strategy": "write"
+				},
+				{
+					"target": "src/features/auth/auth.service.ts",
+					"strategy": "write"
+				},
+				{
+					"target": "src/features/auth/auth-handle.ts",
+					"strategy": "write"
+				},
+				{
+					"target": "src/features/auth/index.ts",
+					"strategy": "write"
+				},
+				{
+					"target": "src/features/drizzle/schemas.ts",
+					"strategy": "append-line"
+				},
+				{
+					"target": "src/routes/(public)/login/+page.svelte",
+					"strategy": "write"
+				},
+				{
+					"target": "src/routes/(public)/login/+page.server.ts",
+					"strategy": "write"
+				},
+				{
+					"target": "src/routes/(public)/register/+page.svelte",
+					"strategy": "write"
+				},
+				{
+					"target": "src/routes/(public)/register/+page.server.ts",
+					"strategy": "write"
+				},
+				{
+					"target": "src/routes/logout/+server.ts",
+					"strategy": "write"
+				}
+			],
+			"npmDeps": [
+				"valibot",
+				"drizzle-valibot"
+			],
+			"envVars": [
+				"SESSION_SECRET"
+			],
+			"deps": {
+				"features": [
+					"drizzle"
+				],
+				"components": [
+					"ui/form",
+					"ui/input",
+					"ui/label",
+					"ui/button",
+					"ui/alert"
+				]
+			}
+		},
+		"rbac": {
+			"installedAt": "2026-06-14T04:09:45.312Z",
+			"options": {
+				"dialect": "sqlite"
+			},
+			"files": [
+				{
+					"target": "src/features/rbac/schemas/permissions.table.ts",
+					"strategy": "write"
+				},
+				{
+					"target": "src/lib/rbac/resources.ts",
+					"strategy": "skip-if-exists"
+				},
+				{
+					"target": "src/features/rbac/can.ts",
+					"strategy": "write"
+				},
+				{
+					"target": "src/features/rbac/index.ts",
+					"strategy": "write"
+				},
+				{
+					"target": "src/features/auth/auth-handle.ts",
+					"strategy": "write"
+				},
+				{
+					"target": "src/features/drizzle/seeds/001_rbac_bootstrap.ts",
+					"strategy": "write"
+				},
+				{
+					"target": "src/app.d.ts",
+					"strategy": "append-block",
+					"marker": "locals"
+				},
+				{
+					"target": "src/features/drizzle/schemas.ts",
+					"strategy": "append-line"
+				}
+			],
+			"deps": {
+				"features": [
+					"auth"
+				]
+			}
+		},
+		"file-upload": {
+			"installedAt": "2026-06-14T04:09:55.350Z",
+			"options": {
+				"dialect": "sqlite"
+			},
+			"files": [
+				{
+					"target": "src/features/file-upload/schemas/files.table.ts",
+					"strategy": "write"
+				},
+				{
+					"target": "src/features/file-upload/types.ts",
+					"strategy": "write"
+				},
+				{
+					"target": "src/features/file-upload/file.repository.ts",
+					"strategy": "write"
+				},
+				{
+					"target": "src/features/file-upload/file.service.ts",
+					"strategy": "write"
+				},
+				{
+					"target": "src/features/file-upload/storage/index.ts",
+					"strategy": "write"
+				},
+				{
+					"target": "src/features/file-upload/storage/local.storage.ts",
+					"strategy": "write"
+				},
+				{
+					"target": "src/features/file-upload/storage/s3.storage.ts",
+					"strategy": "write"
+				},
+				{
+					"target": "src/features/file-upload/index.ts",
+					"strategy": "write"
+				},
+				{
+					"target": "src/features/drizzle/schemas.ts",
+					"strategy": "append-line"
+				},
+				{
+					"target": "src/routes/api/files/+server.ts",
+					"strategy": "write"
+				},
+				{
+					"target": "src/routes/api/files/[id]/+server.ts",
+					"strategy": "write"
+				},
+				{
+					"target": "src/routes/uploads/[...path]/+server.ts",
+					"strategy": "skip-if-exists"
+				}
+			],
+			"envVars": [
+				"STORAGE_DRIVER",
+				"UPLOAD_DIR",
+				"PUBLIC_BASE_URL",
+				"S3_BUCKET",
+				"S3_ACCESS_KEY_ID",
+				"S3_SECRET_ACCESS_KEY",
+				"S3_ENDPOINT",
+				"S3_REGION"
+			],
+			"deps": {
+				"features": [
+					"drizzle"
+				],
+				"blocks": [
+					"files/upload-area",
+					"files/crop-image"
+				]
+			}
+		},
+		"shop": {
+			"installedAt": "2026-06-14T04:10:41.888Z",
+			"options": {
+				"dialect": "sqlite"
+			},
+			"files": [
+				{
+					"target": "src/features/shop/schemas/products.table.ts",
+					"strategy": "write"
+				},
+				{
+					"target": "src/features/shop/schemas/orders.table.ts",
+					"strategy": "write"
+				},
+				{
+					"target": "src/features/shop/schemas/order-items.table.ts",
+					"strategy": "write"
+				},
+				{
+					"target": "src/features/shop/schemas/cart-items.table.ts",
+					"strategy": "write"
+				},
+				{
+					"target": "src/features/shop/product.validator.ts",
+					"strategy": "write"
+				},
+				{
+					"target": "src/features/shop/product.repository.ts",
+					"strategy": "write"
+				},
+				{
+					"target": "src/features/shop/product.service.ts",
+					"strategy": "write"
+				},
+				{
+					"target": "src/features/shop/order.repository.ts",
+					"strategy": "write"
+				},
+				{
+					"target": "src/features/shop/order.service.ts",
+					"strategy": "write"
+				},
+				{
+					"target": "src/features/shop/cart.repository.ts",
+					"strategy": "write"
+				},
+				{
+					"target": "src/features/shop/cart.service.ts",
+					"strategy": "write"
+				},
+				{
+					"target": "src/features/shop/index.ts",
+					"strategy": "write"
+				},
+				{
+					"target": "src/lib/rbac/resources.ts",
+					"strategy": "append-block",
+					"marker": "resources"
+				},
+				{
+					"target": "src/features/drizzle/schemas.ts",
+					"strategy": "append-line"
+				},
+				{
+					"target": "src/lib/components/PublicNavbar.svelte",
+					"strategy": "write"
+				},
+				{
+					"target": "src/lib/components/AdminSidebar.svelte",
+					"strategy": "write"
+				},
+				{
+					"target": "src/features/drizzle/seeds/002_shop.ts",
+					"strategy": "write"
+				}
+			],
+			"npmDeps": [
+				"@lucide/svelte"
+			],
+			"deps": {
+				"features": [
+					"drizzle",
+					"auth",
+					"rbac",
+					"file-upload"
+				],
+				"components": [
+					"ui/navbar",
+					"ui/sidebar",
+					"ui/data-table",
+					"ui/dialog",
+					"ui/dropdown-menu",
+					"ui/alert-dialog",
+					"ui/badge",
+					"ui/card",
+					"ui/avatar",
+					"ui/breadcrumb",
+					"ui/separator"
+				],
+				"blocks": [
+					"files/image-dialog"
+				]
+			}
+		}
+	},
+	"components": {
+		"ui/label": {
+			"installedAt": "2026-06-14T04:09:28.569Z",
+			"files": [
+				"label.svelte",
+				"index.ts"
+			]
+		},
+		"ui/field": {
+			"installedAt": "2026-06-14T04:09:31.323Z",
+			"files": [
+				"field.svelte",
+				"field-label.svelte",
+				"field-control.svelte",
+				"field-description.svelte",
+				"field-error.svelte",
+				"index.ts"
+			],
+			"dependencies": [
+				"ui/label"
+			]
+		},
+		"ui/form": {
+			"installedAt": "2026-06-14T04:09:32.064Z",
+			"files": [
+				"form.svelte",
+				"index.ts"
+			],
+			"dependencies": [
+				"ui/field"
+			]
+		},
+		"ui/input": {
+			"installedAt": "2026-06-14T04:09:33.090Z",
+			"files": [
+				"input.svelte",
+				"index.ts"
+			]
+		},
+		"ui/button": {
+			"installedAt": "2026-06-14T04:09:34.226Z",
+			"files": [
+				"button.svelte",
+				"index.ts"
+			]
+		},
+		"ui/alert": {
+			"installedAt": "2026-06-14T04:09:36.174Z",
+			"files": [
+				"alert.svelte",
+				"alert-title.svelte",
+				"alert-description.svelte",
+				"index.ts"
+			]
+		},
+		"ui/progress": {
+			"installedAt": "2026-06-14T04:09:47.390Z",
+			"files": [
+				"progress.svelte",
+				"index.ts"
+			]
+		},
+		"ui/sonner": {
+			"installedAt": "2026-06-14T04:09:48.864Z",
+			"files": [
+				"toast.svelte.ts",
+				"sonner.svelte",
+				"index.ts"
+			]
+		},
+		"ui/slider": {
+			"installedAt": "2026-06-14T04:09:50.490Z",
+			"files": [
+				"slider.svelte",
+				"index.ts"
+			]
+		},
+		"ui/avatar": {
+			"installedAt": "2026-06-14T04:09:57.646Z",
+			"files": [
+				"avatar.svelte",
+				"avatar-fallback.svelte",
+				"index.ts"
+			]
+		},
+		"ui/dropdown-menu": {
+			"installedAt": "2026-06-14T04:10:00.392Z",
+			"files": [
+				"dropdown-menu.svelte",
+				"dropdown-menu-trigger.svelte",
+				"dropdown-menu-content.svelte",
+				"dropdown-menu-item.svelte",
+				"dropdown-menu-separator.svelte",
+				"index.ts"
+			]
+		},
+		"ui/navbar": {
+			"installedAt": "2026-06-14T04:10:02.053Z",
+			"files": [
+				"navbar.svelte",
+				"navbar-link.svelte",
+				"navbar-mobile-menu.svelte",
+				"index.ts"
+			],
+			"npmDeps": [
+				"@lucide/svelte"
+			],
+			"dependencies": [
+				"ui/button",
+				"ui/avatar",
+				"ui/dropdown-menu"
+			]
+		},
+		"ui/sidebar": {
+			"installedAt": "2026-06-14T04:10:06.735Z",
+			"files": [
+				"sidebar.svelte",
+				"sidebar-header.svelte",
+				"sidebar-content.svelte",
+				"sidebar-footer.svelte",
+				"sidebar-group.svelte",
+				"sidebar-menu.svelte",
+				"sidebar-menu-item.svelte",
+				"sidebar-popover.svelte",
+				"sidebar-trigger.svelte",
+				"context.ts",
+				"index.ts"
+			],
+			"npmDeps": [
+				"@lucide/svelte"
+			]
+		},
+		"ui/separator": {
+			"installedAt": "2026-06-14T04:10:08.397Z",
+			"files": [
+				"separator.svelte",
+				"index.ts"
+			]
+		},
+		"ui/table": {
+			"installedAt": "2026-06-14T04:10:12.600Z",
+			"files": [
+				"table.svelte",
+				"table-header.svelte",
+				"table-body.svelte",
+				"table-footer.svelte",
+				"table-row.svelte",
+				"table-head.svelte",
+				"table-cell.svelte",
+				"table-caption.svelte",
+				"index.ts"
+			]
+		},
+		"ui/data-table": {
+			"installedAt": "2026-06-14T04:10:15.729Z",
+			"files": [
+				"data-table.svelte",
+				"data-table-header.svelte",
+				"data-table-filters.svelte",
+				"data-table-pagination.svelte",
+				"data-table-empty.svelte",
+				"types.ts",
+				"render.ts",
+				"index.ts"
+			],
+			"dependencies": [
+				"ui/button",
+				"ui/input",
+				"ui/separator",
+				"ui/table"
+			]
+		},
+		"ui/dialog": {
+			"installedAt": "2026-06-14T04:10:19.704Z",
+			"files": [
+				"dialog.svelte",
+				"dialog-content.svelte",
+				"dialog-trigger.svelte",
+				"dialog-close.svelte",
+				"dialog-header.svelte",
+				"dialog-title.svelte",
+				"dialog-description.svelte",
+				"dialog-footer.svelte",
+				"index.ts"
+			]
+		},
+		"ui/alert-dialog": {
+			"installedAt": "2026-06-14T04:10:23.823Z",
+			"files": [
+				"alert-dialog.svelte",
+				"alert-dialog-content.svelte",
+				"alert-dialog-trigger.svelte",
+				"alert-dialog-action.svelte",
+				"alert-dialog-cancel.svelte",
+				"alert-dialog-header.svelte",
+				"alert-dialog-title.svelte",
+				"alert-dialog-description.svelte",
+				"alert-dialog-footer.svelte",
+				"index.ts"
+			]
+		},
+		"ui/badge": {
+			"installedAt": "2026-06-14T04:10:25.036Z",
+			"files": [
+				"badge.svelte",
+				"index.ts"
+			]
+		},
+		"ui/card": {
+			"installedAt": "2026-06-14T04:10:28.160Z",
+			"files": [
+				"card.svelte",
+				"card-header.svelte",
+				"card-title.svelte",
+				"card-description.svelte",
+				"card-content.svelte",
+				"card-footer.svelte",
+				"index.ts"
+			]
+		},
+		"ui/breadcrumb": {
+			"installedAt": "2026-06-14T04:10:31.437Z",
+			"files": [
+				"breadcrumb.svelte",
+				"breadcrumb-list.svelte",
+				"breadcrumb-item.svelte",
+				"breadcrumb-link.svelte",
+				"breadcrumb-page.svelte",
+				"breadcrumb-separator.svelte",
+				"breadcrumb-ellipsis.svelte",
+				"index.ts"
+			],
+			"npmDeps": [
+				"@lucide/svelte"
+			]
+		},
+		"ui/tabs": {
+			"installedAt": "2026-06-14T04:10:34.345Z",
+			"files": [
+				"tabs.svelte",
+				"tabs-list.svelte",
+				"tabs-trigger.svelte",
+				"tabs-content.svelte",
+				"index.ts"
+			]
+		}
+	},
+	"blocks": {
+		"files/upload-area": {
+			"installedAt": "2026-06-14T04:09:49.265Z",
+			"files": [
+				"block.svelte"
+			],
+			"npmDeps": [
+				"@lucide/svelte"
+			],
+			"dependencies": [
+				"ui/button",
+				"ui/label",
+				"ui/progress",
+				"ui/sonner"
+			]
+		},
+		"files/crop-image": {
+			"installedAt": "2026-06-14T04:09:50.882Z",
+			"files": [
+				"block.svelte"
+			],
+			"npmDeps": [
+				"svelte-easy-crop",
+				"@lucide/svelte"
+			],
+			"dependencies": [
+				"ui/button",
+				"ui/label",
+				"ui/slider",
+				"ui/sonner"
+			]
+		},
+		"files/image-dialog": {
+			"installedAt": "2026-06-14T04:10:34.869Z",
+			"files": [
+				"block.svelte"
+			],
+			"npmDeps": [
+				"@lucide/svelte"
+			],
+			"dependencies": [
+				"ui/button",
+				"ui/dialog",
+				"ui/input",
+				"ui/label",
+				"ui/sonner",
+				"ui/tabs",
+				"blocks/files/upload-area"
+			]
+		}
+	},
+	"pages": {}
+}

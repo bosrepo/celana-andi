@@ -1,0 +1,33 @@
+{
+	"name": "celana-andi",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "bosia dev",
+		"build": "bosia build",
+		"start": "bosia start",
+		"check": "tsc --noEmit && prettier --check .",
+		"format": "prettier --write .",
+		"format:check": "prettier --check .",
+		"db:generate": "drizzle-kit generate",
+		"db:migrate": "bun run src/features/drizzle/migrate.ts",
+		"db:seed": "bun run src/features/drizzle/seeds/runner.ts"
+	},
+	"dependencies": {
+		"bosia": "^0.7.1",
+		"svelte": "^5.56.3",
+		"tailwind-merge": "^3.5.0",
+		"drizzle-orm": "^0.44.0",
+		"valibot": "^1.0.0",
+		"drizzle-valibot": "^0.4.0",
+		"@lucide/svelte": "^1.17.0",
+		"svelte-easy-crop": "^5.0.0"
+	},
+	"devDependencies": {
+		"@types/bun": "latest",
+		"prettier": "^3.3.0",
+		"prettier-plugin-svelte": "^3.2.0",
+		"typescript": "^5",
+		"drizzle-kit": "^0.31.0"
+	}
+}
